@@ -104,6 +104,7 @@ architecture tags and version numbers automatically, so one clean alias matches 
 
 - Target branch: `main`. Title: `data: add <app name>` (or `data: update <app name>` for a changed rating).
 - Briefly describe how you tested (distribution, Wine/Proton version, hardware class — no personal identifiers).
+- Add a bullet such as `- Added rating for Some Tool.` under `## [Unreleased]` → `### Added` in `CHANGELOG.md`.
 - CI validates the schema, sorting, unique kebab-case ids, non-colliding names/aliases and allowed statuses.
 
 ## Code contributions
@@ -114,3 +115,5 @@ architecture tags and version numbers automatically, so one clean alias matches 
   [CLAUDE.md](CLAUDE.md#4-mandatory-ui-design-system--flat-dark-terminal--matrix-ui) and take all colors and fonts from
   `ThemeService`.
 - Use conventional commit messages (`feat:`, `fix:`, `docs:`, `test:`, `ci:`, `data:`, `chore:`, `refactor:`).
+- Add a short, user-facing bullet under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for every feature, fix or
+  database change — it becomes part of the next release notes.

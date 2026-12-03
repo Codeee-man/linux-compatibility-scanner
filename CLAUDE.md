@@ -52,6 +52,11 @@ tasks.
   PRs opened through the maintainer's own account cannot carry a formal review request (GitHub rejects requesting a
   review from the PR author), so the assignment is the review signal.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `ci:`, `test:`, `chore:`, `refactor:`, `data:`).
+- **Changelog:** every feature, fix or database PR on `dev` MUST add a concise, user-facing bullet under
+  `## [Unreleased]` in `CHANGELOG.md` (Keep a Changelog subsections such as `### Added`, `### Fixed`, `### Changed`).
+  Before tagging a release, move the `## [Unreleased]` entries under `## [<version>] - YYYY-MM-DD`, leave a fresh empty
+  `## [Unreleased]` header at the top and update the link references at the bottom. That section becomes the
+  *What's Changed* part of the GitHub Release notes.
 - Never commit `bin/`, `obj/`, `publish/`, test results, local settings files, exports or secrets.
 
 ## 3. Build, test & architecture
@@ -127,6 +132,8 @@ LinuxCompatChecker.sln
 │  └─ SettingsWindow.xaml              compact [ SETTINGS ] modal dialog
 ├─ installer/LinuxCompatChecker.iss   Inno Setup script (per-user, no UAC, optional SignTool); packaging only
 ├─ installer/sign.ps1                 optional Authenticode signing (only when both PFX secrets are configured)
+├─ scripts/extract_changelog.py       prints the CHANGELOG.md section for a tag (falls back to [Unreleased])
+├─ scripts/release_notes.py           builds the GitHub Release body (overview, changes, downloads table)
 ├─ tests/LinuxCompatChecker.Tests/     xUnit tests (net8.0)
 ├─ data/apps-db.json                   curated community database (embedded into Core at build time)
 ├─ data/apps-db.schema.json            JSON Schema (Draft 2020-12)
@@ -233,8 +240,14 @@ LinuxCompatChecker.sln
   → PE metadata check (`ProductName`, `CompanyName`, `FileVersion`, copyright) on both `.exe` files → silent
   `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART` install smoke test (exe, Start Menu shortcut and `unins000.exe` must exist
   under `%LOCALAPPDATA%\Programs\LinuxCompatChecker`) and silent `unins000.exe` uninstall (everything must be gone) →
-  `SHA256SUMS.txt` over both `.exe` files → release upload (`gh release upload --clobber`) or, for manual runs,
-  workflow artifacts.
+  `SHA256SUMS.txt` over both `.exe` files → asset check (both `.exe` files and `SHA256SUMS.txt` present and non-empty)
+  → `scripts/release_notes.py` writes `release-notes.md` (what the app does, *What's Changed* from `CHANGELOG.md`,
+  downloads table with direct links, sizes and SHA-256, unsigned notice unless Authenticode-signed; shown in the job
+  summary) → release upload of the three assets (`gh release upload --clobber`) and
+  `gh release edit <tag> --notes-file release-notes.md`, or, for manual runs, workflow artifacts including
+  `release-notes.md` (dry run).
+- The release scripts are dependency-free Python (Python is already set up for schema validation) and are covered by
+  `ReleaseNotesTests`; never add third-party packages to them.
 - **Signing** (`installer/sign.ps1`): runs only when both `secrets.WINDOWS_PFX_BASE64` and
   `secrets.WINDOWS_PFX_PASSWORD` are configured; neither → unsigned build continues; only one → the build fails.
   Inno Setup gets `/DEnableSigning` + the `lccsign` sign tool (`SignTool=lccsign`, `SignedUninstaller=yes`) only then,
@@ -242,8 +255,8 @@ LinuxCompatChecker.sln
   RFC 3161 timestamp, `verify /pa`), strips whitespace from the base64 and always deletes the temporary PFX. Never echo
   or log the secrets.
 - To ship: bump `<Version>` in `Directory.Build.props` and the `MyAppVersion` default in the `.iss` (a test keeps
-  them equal), add a `## [<version>]` section to `CHANGELOG.md`, merge, then publish a GitHub Release tagged
-  `v<version>`.
+  them equal), move `## [Unreleased]` to `## [<version>] - YYYY-MM-DD` in `CHANGELOG.md`, merge, then publish a GitHub
+  Release tagged `v<version>` — the workflow attaches the assets and replaces the release body.
 - The installer is packaging only: per-user (`PrivilegesRequired=lowest`, `{autopf}` → `%LOCALAPPDATA%\Programs`),
   uninstaller, Start Menu shortcut, optional desktop shortcut and launch checkbox; no registry/`[Code]` changes. Its
   `AppId` must never change. The app itself never installs, updates or checks for updates.
