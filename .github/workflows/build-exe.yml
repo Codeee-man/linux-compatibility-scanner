@@ -23,7 +23,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     permissions:
-      contents: write # required only to attach files to the published release
+      contents: write # required only to attach files to, and write the notes of, the published release
 
     steps:
       - name: Checkout
@@ -34,13 +34,13 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Test
-        run: dotnet test LinuxCompatChecker.sln -c Release
-
-      - name: Setup Python (schema validator)
+      - name: Setup Python (schema validator, release scripts and their tests)
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Test
+        run: dotnet test LinuxCompatChecker.sln -c Release
 
       - name: Validate data/apps-db.json against data/apps-db.schema.json
         shell: pwsh
@@ -214,6 +214,35 @@ jobs:
           Get-Content dist/SHA256SUMS.txt
           Get-ChildItem dist | Format-Table Name, Length
 
+      - name: Verify release assets (Setup exe, Portable exe, SHA256SUMS.txt)
+        shell: pwsh
+        run: |
+          $assets = @(
+            "dist/LinuxCompatChecker-Setup-$env:VERSION-win-x64.exe",
+            "dist/LinuxCompatChecker-Portable-$env:VERSION-win-x64.exe",
+            "dist/SHA256SUMS.txt"
+          )
+          foreach ($asset in $assets) {
+            if (-not (Test-Path $asset -PathType Leaf)) { throw "Release asset missing: $asset" }
+            if ((Get-Item $asset).Length -le 0) { throw "Release asset is empty: $asset" }
+          }
+          Write-Host 'All three release assets are present and non-empty.'
+
+      # Release body: what the app does + What's Changed (CHANGELOG.md) + downloads table with links, sizes and hashes.
+      # On workflow_dispatch this is a dry run: the notes are printed, shown in the job summary and uploaded as an artifact.
+      - name: Generate release notes
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $tag = if ($env:RELEASE_TAG) { $env:RELEASE_TAG } else { "v$env:VERSION" }
+          $notesArgs = @('scripts/release_notes.py', '--tag', $tag, '--repo', $env:GITHUB_REPOSITORY, '--dist', 'dist', '--changelog', 'CHANGELOG.md', '--output', 'release-notes.md')
+          if ((Get-AuthenticodeSignature "dist/LinuxCompatChecker-Setup-$env:VERSION-win-x64.exe").Status -eq 'Valid') { $notesArgs += '--signed' }
+          python @notesArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content release-notes.md
+          Get-Content release-notes.md | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+
       - name: Upload workflow artifacts
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -223,6 +252,7 @@ jobs:
             dist/LinuxCompatChecker-Setup-*-win-x64.exe
             dist/LinuxCompatChecker-Portable-*-win-x64.exe
             dist/SHA256SUMS.txt
+            release-notes.md
           if-no-files-found: error
 
       - name: Attach files to the GitHub Release
@@ -238,4 +268,14 @@ jobs:
             "dist/SHA256SUMS.txt"
           )
           gh release upload "$env:RELEASE_TAG" @files --clobber --repo "$env:GITHUB_REPOSITORY"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Update the GitHub Release notes
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release edit "$env:RELEASE_TAG" --notes-file release-notes.md --repo "$env:GITHUB_REPOSITORY"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

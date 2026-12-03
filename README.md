@@ -151,6 +151,7 @@ Then build the installer on Windows with [Inno Setup 6.3+](https://jrsoftware.or
 ├─ installer/
 │  ├─ LinuxCompatChecker.iss            Inno Setup script (per-user Setup .exe)
 │  └─ sign.ps1                          optional Authenticode signing used by the release workflow
+├─ scripts/                             release-notes helpers (changelog extraction, GitHub Release body)
 ├─ .github/workflows/                   ci.yml (build, test, schema) · build-exe.yml (release builds)
 ├─ CHANGELOG.md · CONTRIBUTING.md · CLAUDE.md (project rules and design system)
 └─ LICENSE · THIRD-PARTY-NOTICES.md

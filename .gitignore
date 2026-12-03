@@ -96,3 +96,8 @@ crash.log
 *.snk
 *.key
 *.pem
+
+## Python caches and generated release notes
+__pycache__/
+*.py[cod]
+/release-notes.md
