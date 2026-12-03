@@ -1,0 +1,1171 @@
+[
+  {
+    "id": "1password",
+    "name": "1Password",
+    "aliases": ["1Password"],
+    "publisher": "AgileBits Inc.",
+    "status": "Full",
+    "notes": "Official native Linux app (.deb, .rpm, tarball).",
+    "sourceUrl": "https://1password.com/downloads/linux/"
+  },
+  {
+    "id": "7-zip",
+    "name": "7-Zip",
+    "aliases": ["7-Zip"],
+    "publisher": "Igor Pavlov",
+    "status": "Partial",
+    "notes": "Official Linux command-line version (7zz); the Windows GUI is not available natively. Linux archive managers (File Roller, Ark, PeaZip) handle .7z files.",
+    "sourceUrl": "https://www.7-zip.org/download.html"
+  },
+  {
+    "id": "ableton-live",
+    "name": "Ableton Live",
+    "aliases": ["Ableton Live", "Ableton Live 12 Suite", "Ableton Live 11 Suite", "Ableton Live 12 Standard", "Ableton Live 11 Standard"],
+    "publisher": "Ableton AG",
+    "status": "Bad",
+    "notes": "No native Linux build. Under Wine, authorization, plugin compatibility, UI glitches and low-latency audio setup remain significantly problematic."
+  },
+  {
+    "id": "adobe-acrobat-reader",
+    "name": "Adobe Acrobat Reader",
+    "aliases": ["Adobe Acrobat Reader", "Adobe Acrobat Reader DC", "Adobe Acrobat (64-bit)", "Adobe Acrobat"],
+    "publisher": "Adobe Inc.",
+    "status": "None",
+    "notes": "Linux version discontinued in 2013; current 64-bit Acrobat DC releases do not work reliably under Wine. Native alternatives: Okular, Evince, browser PDF viewers."
+  },
+  {
+    "id": "adobe-after-effects",
+    "name": "Adobe After Effects",
+    "aliases": ["Adobe After Effects", "Adobe After Effects 2024", "Adobe After Effects 2025"],
+    "publisher": "Adobe Inc.",
+    "status": "None",
+    "notes": "No native Linux build and does not run under Wine. Native alternatives: Natron, Blender compositing."
+  },
+  {
+    "id": "adobe-creative-cloud",
+    "name": "Adobe Creative Cloud",
+    "aliases": ["Adobe Creative Cloud"],
+    "publisher": "Adobe Inc.",
+    "status": "None",
+    "notes": "The Creative Cloud desktop app does not run on Linux or under Wine."
+  },
+  {
+    "id": "adobe-illustrator",
+    "name": "Adobe Illustrator",
+    "aliases": ["Adobe Illustrator", "Adobe Illustrator CC"],
+    "publisher": "Adobe Inc.",
+    "status": "None",
+    "notes": "No Linux build; current Creative Cloud releases do not run under Wine. Native alternative: Inkscape."
+  },
+  {
+    "id": "adobe-lightroom-classic",
+    "name": "Adobe Lightroom Classic",
+    "aliases": ["Adobe Lightroom Classic"],
+    "publisher": "Adobe Inc.",
+    "status": "None",
+    "notes": "No native Linux build and does not run under Wine. Native alternatives: darktable, RawTherapee."
+  },
+  {
+    "id": "adobe-photoshop",
+    "name": "Adobe Photoshop",
+    "aliases": ["Adobe Photoshop", "Adobe Photoshop CC", "Adobe Photoshop CS6"],
+    "publisher": "Adobe Inc.",
+    "status": "None",
+    "notes": "No Linux build; current Creative Cloud releases do not install or run under Wine. Native alternatives: GIMP, Krita."
+  },
+  {
+    "id": "adobe-premiere-pro",
+    "name": "Adobe Premiere Pro",
+    "aliases": ["Adobe Premiere Pro", "Adobe Premiere Pro 2024", "Adobe Premiere Pro 2025", "Adobe Premiere Pro CC"],
+    "publisher": "Adobe Inc.",
+    "status": "None",
+    "notes": "No native Linux build and does not run under Wine or Proton. Native alternatives include DaVinci Resolve and Kdenlive."
+  },
+  {
+    "id": "affinity-designer",
+    "name": "Affinity Designer",
+    "aliases": ["Affinity Designer", "Affinity Designer 2"],
+    "publisher": "Serif (Europe) Ltd",
+    "status": "Bad",
+    "notes": "No native Linux build; runs only via patched Wine builds with significant issues."
+  },
+  {
+    "id": "affinity-photo",
+    "name": "Affinity Photo",
+    "aliases": ["Affinity Photo", "Affinity Photo 2"],
+    "publisher": "Serif (Europe) Ltd",
+    "status": "Bad",
+    "notes": "No native Linux build; runs only via patched Wine builds with significant issues."
+  },
+  {
+    "id": "antigravity-ide",
+    "name": "Antigravity IDE",
+    "aliases": ["Antigravity IDE"],
+    "publisher": "Google",
+    "status": "Full",
+    "notes": "Official native Linux builds."
+  },
+  {
+    "id": "anydesk",
+    "name": "AnyDesk",
+    "aliases": ["AnyDesk"],
+    "publisher": "AnyDesk Software GmbH",
+    "status": "Full",
+    "notes": "Official native Linux client (.deb, .rpm).",
+    "sourceUrl": "https://anydesk.com/en/downloads/linux"
+  },
+  {
+    "id": "audacity",
+    "name": "Audacity",
+    "aliases": ["Audacity"],
+    "publisher": "Audacity Team",
+    "status": "Full",
+    "notes": "Official native Linux builds (AppImage, Flatpak).",
+    "sourceUrl": "https://www.audacityteam.org/download/"
+  },
+  {
+    "id": "autodesk-autocad",
+    "name": "Autodesk AutoCAD",
+    "aliases": ["AutoCAD", "Autodesk AutoCAD"],
+    "publisher": "Autodesk, Inc.",
+    "status": "None",
+    "notes": "No native Linux build and does not run under Wine. Native alternatives: FreeCAD, LibreCAD, BricsCAD (commercial)."
+  },
+  {
+    "id": "autodesk-fusion",
+    "name": "Autodesk Fusion",
+    "aliases": ["Autodesk Fusion", "Autodesk Fusion 360"],
+    "publisher": "Autodesk, Inc.",
+    "status": "Bad",
+    "notes": "No native Linux build. Community Wine-based install scripts exist, but rendering glitches, login problems and breakage after updates are common."
+  },
+  {
+    "id": "autohotkey",
+    "name": "AutoHotkey",
+    "aliases": ["AutoHotkey"],
+    "publisher": "AutoHotkey Foundation LLC",
+    "status": "None",
+    "notes": "Depends on Windows input hooks and cannot interact with native Linux apps. Native alternatives: keyd, AutoKey, ydotool."
+  },
+  {
+    "id": "avg-antivirus",
+    "name": "AVG AntiVirus",
+    "aliases": ["AVG AntiVirus", "AVG AntiVirus Free"],
+    "publisher": "Gen Digital Inc.",
+    "status": "None",
+    "notes": "Windows antivirus relying on Windows kernel drivers; does not run on Linux."
+  },
+  {
+    "id": "battle-net",
+    "name": "Battle.net",
+    "aliases": ["Battle.net"],
+    "publisher": "Blizzard Entertainment",
+    "status": "Partial",
+    "notes": "No native Linux client. Runs via Lutris, Bottles or as a non-Steam game with Proton."
+  },
+  {
+    "id": "bitwarden",
+    "name": "Bitwarden",
+    "aliases": ["Bitwarden"],
+    "publisher": "Bitwarden Inc.",
+    "status": "Full",
+    "notes": "Official native Linux app (AppImage, .deb, .rpm, Snap, Flatpak).",
+    "sourceUrl": "https://bitwarden.com/download/"
+  },
+  {
+    "id": "blender",
+    "name": "Blender",
+    "aliases": ["Blender"],
+    "publisher": "Blender Foundation",
+    "status": "Full",
+    "notes": "Official native Linux builds; also on Steam, Snap and Flathub.",
+    "sourceUrl": "https://www.blender.org/download/"
+  },
+  {
+    "id": "brave-browser",
+    "name": "Brave",
+    "aliases": ["Brave", "Brave Browser"],
+    "publisher": "Brave Software Inc",
+    "status": "Full",
+    "notes": "Official native Linux packages (.deb, .rpm) and Flatpak.",
+    "sourceUrl": "https://brave.com/linux/"
+  },
+  {
+    "id": "ccleaner",
+    "name": "CCleaner",
+    "aliases": ["CCleaner", "CCleaner 7"],
+    "publisher": "Piriform",
+    "status": "None",
+    "notes": "Windows registry/system cleaner with no Linux version. Native alternative: BleachBit."
+  },
+  {
+    "id": "cmake",
+    "name": "CMake",
+    "aliases": ["CMake"],
+    "publisher": "Kitware",
+    "status": "Full",
+    "notes": "Native Linux packages in all major distributions.",
+    "sourceUrl": "https://cmake.org/download/"
+  },
+  {
+    "id": "corsair-icue",
+    "name": "Corsair iCUE",
+    "aliases": ["iCUE", "Corsair iCUE", "Corsair iCUE5 Software", "Corsair iCUE 4 Software"],
+    "publisher": "Corsair",
+    "status": "None",
+    "notes": "Windows-only. Native alternatives: OpenRGB, ckb-next."
+  },
+  {
+    "id": "cpu-z",
+    "name": "CPU-Z",
+    "aliases": ["CPU-Z", "CPUID CPU-Z"],
+    "publisher": "CPUID, Inc.",
+    "status": "None",
+    "notes": "Requires a Windows kernel driver. Native alternative: CPU-X."
+  },
+  {
+    "id": "curseforge",
+    "name": "CurseForge",
+    "aliases": ["CurseForge"],
+    "publisher": "Overwolf",
+    "status": "Full",
+    "notes": "Official standalone native Linux app (AppImage, .deb) without Overwolf.",
+    "sourceUrl": "https://www.curseforge.com/download/app"
+  },
+  {
+    "id": "davinci-resolve",
+    "name": "DaVinci Resolve",
+    "aliases": ["DaVinci Resolve"],
+    "publisher": "Blackmagic Design Pty. Ltd.",
+    "status": "Partial",
+    "notes": "Official native Linux build. The free version on Linux lacks H.264/H.265 and AAC support, so media often needs transcoding.",
+    "sourceUrl": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "aliases": ["Discord"],
+    "publisher": "Discord Inc.",
+    "status": "Full",
+    "notes": "Official native Linux client; screen sharing with audio on Wayland is supported via PipeWire.",
+    "sourceUrl": "https://discord.com/download"
+  },
+  {
+    "id": "docker-desktop",
+    "name": "Docker Desktop",
+    "aliases": ["Docker Desktop"],
+    "publisher": "Docker Inc.",
+    "status": "Full",
+    "notes": "Docker Desktop for Linux is available; Docker Engine runs natively on Linux.",
+    "sourceUrl": "https://docs.docker.com/desktop/"
+  },
+  {
+    "id": "driver-installer",
+    "name": "Driver Installer",
+    "aliases": ["Driver Installer"],
+    "publisher": "Driver Installer project",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb and AppImage) with fwupd/LVFS and distro driver support.",
+    "sourceUrl": "https://github.com/Codeee-man/driver-installer"
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "aliases": ["Dropbox"],
+    "publisher": "Dropbox, Inc.",
+    "status": "Full",
+    "notes": "Official native Linux client.",
+    "sourceUrl": "https://www.dropbox.com/install-linux"
+  },
+  {
+    "id": "ea-app",
+    "name": "EA app",
+    "aliases": ["EA app"],
+    "publisher": "Electronic Arts",
+    "status": "Bad",
+    "notes": "No native Linux client. Runs via Lutris, Bottles or Proton, but login and update breakage is frequent."
+  },
+  {
+    "id": "element",
+    "name": "Element",
+    "aliases": ["Element", "Element Desktop"],
+    "publisher": "Element",
+    "status": "Full",
+    "notes": "Official native Linux desktop client (.deb, Flatpak).",
+    "sourceUrl": "https://element.io/download"
+  },
+  {
+    "id": "epic-games-launcher",
+    "name": "Epic Games Launcher",
+    "aliases": ["Epic Games Launcher"],
+    "publisher": "Epic Games, Inc.",
+    "status": "Partial",
+    "notes": "No native Linux client. The launcher itself runs under Wine via Lutris or Bottles with occasional UI and performance issues; Heroic Games Launcher is a native alternative."
+  },
+  {
+    "id": "everything",
+    "name": "Everything",
+    "aliases": ["Everything"],
+    "publisher": "voidtools",
+    "status": "None",
+    "notes": "Relies on direct NTFS Master File Table access, which is unavailable on Linux. Native alternatives: FSearch, plocate."
+  },
+  {
+    "id": "filezilla",
+    "name": "FileZilla",
+    "aliases": ["FileZilla", "FileZilla Client"],
+    "publisher": "Tim Kosse",
+    "status": "Full",
+    "notes": "Official native Linux builds; packaged by most distributions.",
+    "sourceUrl": "https://filezilla-project.org/"
+  },
+  {
+    "id": "fl-studio",
+    "name": "FL Studio",
+    "aliases": ["FL Studio"],
+    "publisher": "Image-Line Software",
+    "status": "Partial",
+    "notes": "No native Linux build. Runs under Wine; low-latency audio needs WineASIO and some plugins misbehave."
+  },
+  {
+    "id": "foobar2000",
+    "name": "foobar2000",
+    "aliases": ["foobar2000"],
+    "publisher": "Peter Pawlowski",
+    "status": "Partial",
+    "notes": "No native Linux build; runs well under Wine, though some components need extra configuration."
+  },
+  {
+    "id": "gedit",
+    "name": "gedit",
+    "aliases": ["gedit", "gedit Text Editor"],
+    "publisher": "GNOME",
+    "status": "Full",
+    "notes": "Native GNOME text editor for Linux."
+  },
+  {
+    "id": "gimp",
+    "name": "GIMP",
+    "aliases": ["GIMP"],
+    "publisher": "The GIMP Team",
+    "status": "Full",
+    "notes": "Native Linux image editor; packaged everywhere and on Flathub.",
+    "sourceUrl": "https://www.gimp.org/downloads/"
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "aliases": ["Git"],
+    "publisher": "The Git Development Community",
+    "status": "Full",
+    "notes": "Native on Linux; available in every distribution's package manager.",
+    "sourceUrl": "https://git-scm.com/download/linux"
+  },
+  {
+    "id": "github-cli",
+    "name": "GitHub CLI",
+    "aliases": ["GitHub CLI"],
+    "publisher": "GitHub, Inc.",
+    "status": "Full",
+    "notes": "Official native Linux packages (gh).",
+    "sourceUrl": "https://cli.github.com/"
+  },
+  {
+    "id": "github-desktop",
+    "name": "GitHub Desktop",
+    "aliases": ["GitHub Desktop"],
+    "publisher": "GitHub, Inc.",
+    "status": "Partial",
+    "notes": "No official Linux build. The community shiftkey/desktop project builds and packages the same upstream open-source GitHub Desktop codebase for Linux (.deb, .rpm, Flatpak), without official support from GitHub."
+  },
+  {
+    "id": "gnu-make",
+    "name": "GNU Make",
+    "aliases": ["GNU Make", "GnuWin32: Make"],
+    "publisher": "GNU Project",
+    "status": "Full",
+    "notes": "Native Linux build tool; GnuWin32 is the Windows port.",
+    "sourceUrl": "https://www.gnu.org/software/make/"
+  },
+  {
+    "id": "gog-galaxy",
+    "name": "GOG GALAXY",
+    "aliases": ["GOG GALAXY"],
+    "publisher": "GOG.com",
+    "status": "Bad",
+    "notes": "No native Linux client. The GOG GALAXY Windows client itself is unstable under Wine/Lutris: frequent breakage after client updates and a broken overlay and integrations. Linux alternatives: Heroic Games Launcher, Lutris, minigalaxy."
+  },
+  {
+    "id": "google-chrome",
+    "name": "Google Chrome",
+    "aliases": ["Google Chrome"],
+    "publisher": "Google LLC",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb, .rpm).",
+    "sourceUrl": "https://www.google.com/chrome/"
+  },
+  {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "aliases": ["Google Drive"],
+    "publisher": "Google LLC",
+    "status": "None",
+    "notes": "The Windows desktop sync client does not run on Linux. Alternatives: GNOME Online Accounts, rclone."
+  },
+  {
+    "id": "gpu-z",
+    "name": "GPU-Z",
+    "aliases": ["GPU-Z", "TechPowerUp GPU-Z"],
+    "publisher": "TechPowerUp",
+    "status": "None",
+    "notes": "Requires a Windows kernel driver. Native alternatives: nvidia-smi, radeontop, nvtop."
+  },
+  {
+    "id": "greenshot",
+    "name": "Greenshot",
+    "aliases": ["Greenshot"],
+    "publisher": "Greenshot",
+    "status": "None",
+    "notes": "Windows screen-capture APIs do not work under Wine. Native alternatives: Flameshot, Spectacle."
+  },
+  {
+    "id": "handbrake",
+    "name": "HandBrake",
+    "aliases": ["HandBrake"],
+    "publisher": "The HandBrake Team",
+    "status": "Full",
+    "notes": "Official native Linux build on Flathub; packaged by most distributions.",
+    "sourceUrl": "https://handbrake.fr/downloads.php"
+  },
+  {
+    "id": "hue-sync",
+    "name": "Hue Sync",
+    "aliases": ["Hue Sync", "Philips Hue Sync"],
+    "publisher": "Signify Netherlands B.V.",
+    "status": "None",
+    "notes": "No Linux build; screen sync relies on Windows capture APIs that do not work under Wine."
+  },
+  {
+    "id": "hwinfo",
+    "name": "HWiNFO",
+    "aliases": ["HWiNFO", "HWiNFO 64", "HWiNFO64", "HWiNFO32"],
+    "publisher": "Martin Malik - REALiX",
+    "status": "None",
+    "notes": "Requires a Windows kernel driver. Native alternatives: lm-sensors, inxi, CPU-X."
+  },
+  {
+    "id": "inkscape",
+    "name": "Inkscape",
+    "aliases": ["Inkscape"],
+    "publisher": "Inkscape Project",
+    "status": "Full",
+    "notes": "Native Linux vector editor; packaged everywhere and on Flathub.",
+    "sourceUrl": "https://inkscape.org/release/"
+  },
+  {
+    "id": "insomnia",
+    "name": "Insomnia",
+    "aliases": ["Insomnia"],
+    "publisher": "Kong Inc.",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb, AppImage).",
+    "sourceUrl": "https://insomnia.rest/download"
+  },
+  {
+    "id": "intellij-idea",
+    "name": "IntelliJ IDEA",
+    "aliases": ["IntelliJ IDEA", "IntelliJ IDEA Community Edition", "IntelliJ IDEA Ultimate"],
+    "publisher": "JetBrains s.r.o.",
+    "status": "Full",
+    "notes": "Official native Linux builds (tarball, Toolbox App, Snap).",
+    "sourceUrl": "https://www.jetbrains.com/idea/download/"
+  },
+  {
+    "id": "irfanview",
+    "name": "IrfanView",
+    "aliases": ["IrfanView"],
+    "publisher": "Irfan Skiljan",
+    "status": "Partial",
+    "notes": "No native Linux build; runs well under Wine. Native alternatives: gThumb, nomacs, XnView MP."
+  },
+  {
+    "id": "java-openjdk",
+    "name": "Java / OpenJDK",
+    "aliases": ["Java", "Java 8", "Microsoft Build of OpenJDK", "Eclipse Temurin JDK", "Oracle JDK"],
+    "publisher": "OpenJDK / Oracle",
+    "status": "Full",
+    "notes": "Native on Linux via distribution OpenJDK packages, Eclipse Temurin or Microsoft Build of OpenJDK.",
+    "sourceUrl": "https://adoptium.net/"
+  },
+  {
+    "id": "jetbrains-rider",
+    "name": "JetBrains Rider",
+    "aliases": ["JetBrains Rider", "Rider"],
+    "publisher": "JetBrains s.r.o.",
+    "status": "Full",
+    "notes": "Official native Linux builds (tarball, Toolbox App, Snap).",
+    "sourceUrl": "https://www.jetbrains.com/rider/"
+  },
+  {
+    "id": "keepassxc",
+    "name": "KeePassXC",
+    "aliases": ["KeePassXC"],
+    "publisher": "KeePassXC Team",
+    "status": "Full",
+    "notes": "Native cross-platform app; packaged by most distributions and on Flathub.",
+    "sourceUrl": "https://keepassxc.org/download/"
+  },
+  {
+    "id": "krita",
+    "name": "Krita",
+    "aliases": ["Krita"],
+    "publisher": "Krita Foundation",
+    "status": "Full",
+    "notes": "Official native Linux builds (AppImage, Flatpak).",
+    "sourceUrl": "https://krita.org/en/download/"
+  },
+  {
+    "id": "libreoffice",
+    "name": "LibreOffice",
+    "aliases": ["LibreOffice"],
+    "publisher": "The Document Foundation",
+    "status": "Full",
+    "notes": "Native Linux office suite; preinstalled on many distributions and on Flathub.",
+    "sourceUrl": "https://www.libreoffice.org/download/download-libreoffice/"
+  },
+  {
+    "id": "logitech-g-hub",
+    "name": "Logitech G HUB",
+    "aliases": ["Logitech G HUB"],
+    "publisher": "Logitech",
+    "status": "None",
+    "notes": "Windows-only. Native alternatives: Piper (libratbag), Solaar."
+  },
+  {
+    "id": "microsoft-edge",
+    "name": "Microsoft Edge",
+    "aliases": ["Microsoft Edge"],
+    "publisher": "Microsoft Corporation",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb, .rpm).",
+    "sourceUrl": "https://www.microsoft.com/edge"
+  },
+  {
+    "id": "microsoft-office",
+    "name": "Microsoft 365 / Office",
+    "aliases": ["Microsoft 365", "Microsoft 365 Apps for enterprise", "Microsoft 365 Apps for business", "Microsoft Office Professional Plus", "Microsoft Office Home and Business", "Microsoft Office Home and Student", "Microsoft Office Standard"],
+    "publisher": "Microsoft Corporation",
+    "status": "None",
+    "notes": "Current Microsoft 365 desktop apps do not run on Linux. Alternatives: LibreOffice, ONLYOFFICE, or the Microsoft 365 web apps in a browser."
+  },
+  {
+    "id": "microsoft-onedrive",
+    "name": "Microsoft OneDrive",
+    "aliases": ["Microsoft OneDrive"],
+    "publisher": "Microsoft Corporation",
+    "status": "None",
+    "notes": "The Windows desktop sync client does not run on Linux. Alternatives: the community 'onedrive' client, rclone."
+  },
+  {
+    "id": "microsoft-powertoys",
+    "name": "Microsoft PowerToys",
+    "aliases": ["PowerToys (Preview)", "PowerToys (Preview) x64", "PowerToys", "Microsoft PowerToys"],
+    "publisher": "Microsoft Corporation",
+    "status": "None",
+    "notes": "Windows shell utilities with no Linux version; most features have native desktop-environment equivalents."
+  },
+  {
+    "id": "microsoft-teams",
+    "name": "Microsoft Teams",
+    "aliases": ["Microsoft Teams", "Microsoft Teams classic", "Teams Machine-Wide Installer"],
+    "publisher": "Microsoft Corporation",
+    "status": "None",
+    "notes": "Native Linux desktop client discontinued in 2022. The Teams web app / PWA works in Linux browsers; community wrappers (teams-for-linux) exist."
+  },
+  {
+    "id": "microsoft-visual-studio",
+    "name": "Microsoft Visual Studio",
+    "aliases": ["Visual Studio Community 2022", "Visual Studio Professional 2022", "Visual Studio Enterprise 2022", "Visual Studio Community 2019"],
+    "publisher": "Microsoft Corporation",
+    "status": "None",
+    "notes": "No native Linux build and the installer does not work under Wine. Use Visual Studio Code or JetBrains Rider instead."
+  },
+  {
+    "id": "mozilla-firefox",
+    "name": "Mozilla Firefox",
+    "aliases": ["Mozilla Firefox", "Firefox"],
+    "publisher": "Mozilla",
+    "status": "Full",
+    "notes": "Official native Linux builds; preinstalled on most distributions. Also on Flathub.",
+    "sourceUrl": "https://www.mozilla.org/firefox/linux/"
+  },
+  {
+    "id": "mozilla-thunderbird",
+    "name": "Mozilla Thunderbird",
+    "aliases": ["Mozilla Thunderbird", "Thunderbird"],
+    "publisher": "Mozilla",
+    "status": "Full",
+    "notes": "Official native Linux builds; also on Flathub.",
+    "sourceUrl": "https://www.thunderbird.net/"
+  },
+  {
+    "id": "mpv",
+    "name": "mpv",
+    "aliases": ["mpv"],
+    "publisher": "mpv developers",
+    "status": "Full",
+    "notes": "Native Linux media player; packaged by all major distributions.",
+    "sourceUrl": "https://mpv.io/installation/"
+  },
+  {
+    "id": "msi-afterburner",
+    "name": "MSI Afterburner",
+    "aliases": ["MSI Afterburner"],
+    "publisher": "MSI Co., LTD",
+    "status": "None",
+    "notes": "Depends on Windows kernel drivers. Native alternatives: LACT (NVIDIA and AMD), CoreCtrl (AMD), MangoHud for overlays."
+  },
+  {
+    "id": "mullvad-vpn",
+    "name": "Mullvad VPN",
+    "aliases": ["Mullvad VPN"],
+    "publisher": "Mullvad VPN AB",
+    "status": "Full",
+    "notes": "Official native Linux app (.deb, .rpm).",
+    "sourceUrl": "https://mullvad.net/download/vpn/linux"
+  },
+  {
+    "id": "nextdns",
+    "name": "NextDNS",
+    "aliases": ["NextDNS"],
+    "publisher": "NextDNS",
+    "status": "Partial",
+    "notes": "Official native Linux CLI client (nextdns); no native Linux GUI app. System DNS / NetworkManager can also configure DoH/DoT.",
+    "sourceUrl": "https://nextdns.io/"
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "aliases": ["Node.js"],
+    "publisher": "Node.js Foundation",
+    "status": "Full",
+    "notes": "Native on Linux via distribution packages, NodeSource or nvm.",
+    "sourceUrl": "https://nodejs.org/"
+  },
+  {
+    "id": "nordvpn",
+    "name": "NordVPN",
+    "aliases": ["NordVPN"],
+    "publisher": "Nord Security",
+    "status": "Full",
+    "notes": "Official native Linux client (.deb, .rpm).",
+    "sourceUrl": "https://nordvpn.com/download/linux/"
+  },
+  {
+    "id": "notepad-plus-plus",
+    "name": "Notepad++",
+    "aliases": ["Notepad++", "Notepad++ (64-bit x64)", "Notepad++ (32-bit x86)"],
+    "publisher": "Notepad++ Team",
+    "status": "Partial",
+    "notes": "No native Linux build. Runs under Wine with most features working; some plugins and HiDPI rendering have issues."
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "aliases": ["Notion"],
+    "publisher": "Notion Labs, Inc.",
+    "status": "None",
+    "notes": "No Linux desktop client. The Notion web app works in any Linux browser."
+  },
+  {
+    "id": "nvidia-app",
+    "name": "NVIDIA App",
+    "aliases": ["NVIDIA App", "NVIDIA GeForce Experience"],
+    "publisher": "NVIDIA Corporation",
+    "status": "None",
+    "notes": "Windows-only. On Linux the proprietary NVIDIA driver ships nvidia-settings for configuration."
+  },
+  {
+    "id": "obs-studio",
+    "name": "OBS Studio",
+    "aliases": ["OBS Studio"],
+    "publisher": "OBS Project",
+    "status": "Full",
+    "notes": "Official native Linux builds (PPA and Flatpak) with PipeWire screen capture on Wayland.",
+    "sourceUrl": "https://obsproject.com/download"
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "aliases": ["Obsidian"],
+    "publisher": "Dynalist Inc.",
+    "status": "Full",
+    "notes": "Official native Linux builds (AppImage, .deb, Snap, Flatpak).",
+    "sourceUrl": "https://obsidian.md/download"
+  },
+  {
+    "id": "onlyoffice-desktop-editors",
+    "name": "ONLYOFFICE Desktop Editors",
+    "aliases": ["ONLYOFFICE Desktop Editors", "ONLYOFFICE"],
+    "publisher": "Ascensio System SIA",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb, .rpm, Snap, Flatpak).",
+    "sourceUrl": "https://www.onlyoffice.com/download-desktop.aspx"
+  },
+  {
+    "id": "op-auto-clicker",
+    "name": "OP Auto Clicker",
+    "aliases": ["OP Auto Clicker"],
+    "publisher": "OP Auto Clicker",
+    "status": "None",
+    "notes": "Relies on Windows input injection hooks and cannot drive native Linux apps. Native alternatives: xdotool, ydotool."
+  },
+  {
+    "id": "openvpn",
+    "name": "OpenVPN",
+    "aliases": ["OpenVPN", "OpenVPN Connect", "OpenVPN GUI"],
+    "publisher": "OpenVPN Inc.",
+    "status": "Full",
+    "notes": "Native on Linux; integrated with NetworkManager.",
+    "sourceUrl": "https://openvpn.net/"
+  },
+  {
+    "id": "opera",
+    "name": "Opera",
+    "aliases": ["Opera Stable", "Opera"],
+    "publisher": "Opera Software",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb, .rpm, Snap).",
+    "sourceUrl": "https://www.opera.com/"
+  },
+  {
+    "id": "paint-net",
+    "name": "Paint.NET",
+    "aliases": ["paint.net"],
+    "publisher": "dotPDN LLC",
+    "status": "None",
+    "notes": "Does not run under Wine (modern .NET and Direct2D). Native alternative: Pinta."
+  },
+  {
+    "id": "paradox-launcher",
+    "name": "Paradox Launcher",
+    "aliases": ["Paradox Launcher", "Paradox Launcher v2"],
+    "publisher": "Paradox Interactive",
+    "status": "Full",
+    "notes": "Official native Linux build used by native Paradox games and via Proton."
+  },
+  {
+    "id": "postman",
+    "name": "Postman",
+    "aliases": ["Postman", "Postman x64"],
+    "publisher": "Postman",
+    "status": "Full",
+    "notes": "Official native Linux app (tarball, Snap).",
+    "sourceUrl": "https://www.postman.com/downloads/"
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "aliases": ["PowerShell 7", "PowerShell 7-x64", "PowerShell"],
+    "publisher": "Microsoft Corporation",
+    "status": "Full",
+    "notes": "PowerShell 7 is cross-platform with official Linux packages.",
+    "sourceUrl": "https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux"
+  },
+  {
+    "id": "proton-drive",
+    "name": "Proton Drive",
+    "aliases": ["Proton Drive"],
+    "publisher": "Proton AG",
+    "status": "None",
+    "notes": "No native Linux desktop sync client (the Windows client does not run reliably under Wine). Web interface and rclone provide browser/CLI access."
+  },
+  {
+    "id": "proton-mail-bridge",
+    "name": "Proton Mail Bridge",
+    "aliases": ["Proton Mail Bridge"],
+    "publisher": "Proton AG",
+    "status": "Full",
+    "notes": "Official native Linux app (.deb, .rpm).",
+    "sourceUrl": "https://proton.me/mail/bridge"
+  },
+  {
+    "id": "proton-vpn",
+    "name": "Proton VPN",
+    "aliases": ["Proton VPN", "ProtonVPN"],
+    "publisher": "Proton AG",
+    "status": "Full",
+    "notes": "Official native Linux app.",
+    "sourceUrl": "https://protonvpn.com/"
+  },
+  {
+    "id": "prusaslicer",
+    "name": "PrusaSlicer",
+    "aliases": ["PrusaSlicer"],
+    "publisher": "Prusa Research a.s.",
+    "status": "Full",
+    "notes": "Official native Linux builds (AppImage, Flatpak).",
+    "sourceUrl": "https://github.com/prusa3d/PrusaSlicer"
+  },
+  {
+    "id": "putty",
+    "name": "PuTTY",
+    "aliases": ["PuTTY", "PuTTY release"],
+    "publisher": "Simon Tatham",
+    "status": "Full",
+    "notes": "Native Linux build in most distributions (putty package); OpenSSH is built in.",
+    "sourceUrl": "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+  },
+  {
+    "id": "pycharm",
+    "name": "PyCharm",
+    "aliases": ["PyCharm", "PyCharm Community Edition", "PyCharm Professional"],
+    "publisher": "JetBrains s.r.o.",
+    "status": "Full",
+    "notes": "Official native Linux builds (tarball, Toolbox App, Snap).",
+    "sourceUrl": "https://www.jetbrains.com/pycharm/"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "aliases": ["Python", "Python 3"],
+    "publisher": "Python Software Foundation",
+    "status": "Full",
+    "notes": "Preinstalled on most Linux distributions; additional versions via the package manager or pyenv.",
+    "sourceUrl": "https://www.python.org/downloads/"
+  },
+  {
+    "id": "qbittorrent",
+    "name": "qBittorrent",
+    "aliases": ["qBittorrent"],
+    "publisher": "The qBittorrent project",
+    "status": "Full",
+    "notes": "Native Linux builds in all major distributions and on Flathub.",
+    "sourceUrl": "https://www.qbittorrent.org/download"
+  },
+  {
+    "id": "razer-synapse",
+    "name": "Razer Synapse",
+    "aliases": ["Razer Synapse", "Razer Synapse 3", "Razer Synapse 4"],
+    "publisher": "Razer Inc.",
+    "status": "None",
+    "notes": "Windows-only. Native alternatives: OpenRazer with Polychromatic."
+  },
+  {
+    "id": "riot-client",
+    "name": "Riot Client",
+    "aliases": ["Riot Client"],
+    "publisher": "Riot Games, Inc.",
+    "status": "None",
+    "notes": "Riot titles require the Riot Vanguard kernel anti-cheat, which does not run on Linux."
+  },
+  {
+    "id": "riot-vanguard",
+    "name": "Riot Vanguard",
+    "aliases": ["Riot Vanguard"],
+    "publisher": "Riot Games, Inc.",
+    "status": "None",
+    "notes": "Windows kernel-level anti-cheat driver; cannot run on Linux."
+  },
+  {
+    "id": "rufus",
+    "name": "Rufus",
+    "aliases": ["Rufus"],
+    "publisher": "Akeo Consulting",
+    "status": "None",
+    "notes": "Windows-only. Native alternatives: Fedora Media Writer, Impression, balenaEtcher or dd."
+  },
+  {
+    "id": "sharex",
+    "name": "ShareX",
+    "aliases": ["ShareX"],
+    "publisher": "ShareX Team",
+    "status": "None",
+    "notes": "Windows screen-capture APIs do not work under Wine. Native alternatives: Flameshot, Spectacle."
+  },
+  {
+    "id": "signal",
+    "name": "Signal",
+    "aliases": ["Signal"],
+    "publisher": "Signal Messenger, LLC",
+    "status": "Full",
+    "notes": "Official native Linux app (Debian-based repository); community Flatpak available.",
+    "sourceUrl": "https://signal.org/download/"
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "aliases": ["Slack"],
+    "publisher": "Slack Technologies",
+    "status": "Full",
+    "notes": "Official native Linux app (.deb, .rpm, Snap).",
+    "sourceUrl": "https://slack.com/downloads/linux"
+  },
+  {
+    "id": "solidworks",
+    "name": "SOLIDWORKS",
+    "aliases": ["SOLIDWORKS", "SOLIDWORKS 2023", "SOLIDWORKS 2024", "SOLIDWORKS 2025"],
+    "publisher": "Dassault Systemes SolidWorks Corp",
+    "status": "None",
+    "notes": "No native Linux build and does not run under Wine. Native alternatives: FreeCAD, Onshape (browser)."
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "aliases": ["Spotify"],
+    "publisher": "Spotify AB",
+    "status": "Full",
+    "notes": "Official native Linux client (.deb repository, Snap); also on Flathub.",
+    "sourceUrl": "https://www.spotify.com/download/linux/"
+  },
+  {
+    "id": "steam",
+    "name": "Steam",
+    "aliases": ["Steam"],
+    "publisher": "Valve Corporation",
+    "status": "Full",
+    "notes": "Official native Linux client with Proton for Windows games.",
+    "sourceUrl": "https://store.steampowered.com/about/"
+  },
+  {
+    "id": "steelseries-gg",
+    "name": "SteelSeries GG",
+    "aliases": ["SteelSeries GG"],
+    "publisher": "SteelSeries ApS",
+    "status": "None",
+    "notes": "Windows-only. Native alternatives: OpenRGB, rivalcfg."
+  },
+  {
+    "id": "streamlabs-desktop",
+    "name": "Streamlabs Desktop",
+    "aliases": ["Streamlabs Desktop"],
+    "publisher": "General Workings, Inc.",
+    "status": "None",
+    "notes": "No native Linux build; capture APIs do not work under Wine. Native alternative: OBS Studio."
+  },
+  {
+    "id": "sublime-text",
+    "name": "Sublime Text",
+    "aliases": ["Sublime Text", "Sublime Text 4", "Sublime Text 3"],
+    "publisher": "Sublime HQ Pty Ltd",
+    "status": "Full",
+    "notes": "Official native Linux packages (apt, dnf, pacman repositories).",
+    "sourceUrl": "https://www.sublimetext.com/download"
+  },
+  {
+    "id": "surefire-configuration-tool",
+    "name": "SureFire Configuration Tool",
+    "aliases": ["SureFire Configuration Tool"],
+    "publisher": "SureFire",
+    "status": "None",
+    "notes": "Windows-only peripheral configuration utility."
+  },
+  {
+    "id": "tailscale",
+    "name": "Tailscale",
+    "aliases": ["Tailscale"],
+    "publisher": "Tailscale Inc.",
+    "status": "Full",
+    "notes": "Official native Linux client.",
+    "sourceUrl": "https://tailscale.com/download/linux"
+  },
+  {
+    "id": "teamviewer",
+    "name": "TeamViewer",
+    "aliases": ["TeamViewer"],
+    "publisher": "TeamViewer Germany GmbH",
+    "status": "Full",
+    "notes": "Official native Linux client (.deb, .rpm, tarball).",
+    "sourceUrl": "https://www.teamviewer.com/en/download/linux/"
+  },
+  {
+    "id": "telegram-desktop",
+    "name": "Telegram Desktop",
+    "aliases": ["Telegram Desktop"],
+    "publisher": "Telegram FZ-LLC",
+    "status": "Full",
+    "notes": "Official native Linux build; also on Flathub.",
+    "sourceUrl": "https://desktop.telegram.org/"
+  },
+  {
+    "id": "tor-browser",
+    "name": "Tor Browser",
+    "aliases": ["Tor Browser"],
+    "publisher": "The Tor Project",
+    "status": "Full",
+    "notes": "Official native Linux build; also via the torbrowser-launcher package.",
+    "sourceUrl": "https://www.torproject.org/download/"
+  },
+  {
+    "id": "treesize-free",
+    "name": "TreeSize Free",
+    "aliases": ["TreeSize Free", "TreeSize"],
+    "publisher": "JAM Software GmbH",
+    "status": "Bad",
+    "notes": "No native Linux build; this NTFS-oriented Windows utility runs poorly and slowly under Wine. Native alternatives: Filelight, Baobab (Disk Usage Analyzer), ncdu."
+  },
+  {
+    "id": "ubisoft-connect",
+    "name": "Ubisoft Connect",
+    "aliases": ["Ubisoft Connect"],
+    "publisher": "Ubisoft",
+    "status": "Partial",
+    "notes": "No native Linux client. Runs via Lutris or Proton with occasional login and overlay issues."
+  },
+  {
+    "id": "ultimaker-cura",
+    "name": "UltiMaker Cura",
+    "aliases": ["UltiMaker Cura"],
+    "publisher": "UltiMaker",
+    "status": "Full",
+    "notes": "Official native Linux AppImage; also on Flathub.",
+    "sourceUrl": "https://github.com/Ultimaker/Cura"
+  },
+  {
+    "id": "virtualbox",
+    "name": "Oracle VirtualBox",
+    "aliases": ["Oracle VirtualBox", "Oracle VM VirtualBox"],
+    "publisher": "Oracle Corporation",
+    "status": "Full",
+    "notes": "Official native Linux packages; requires its kernel modules (handled by the package).",
+    "sourceUrl": "https://www.virtualbox.org/wiki/Linux_Downloads"
+  },
+  {
+    "id": "visual-studio-code",
+    "name": "Visual Studio Code",
+    "aliases": ["Microsoft Visual Studio Code", "Microsoft Visual Studio Code (User)", "Visual Studio Code"],
+    "publisher": "Microsoft Corporation",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb, .rpm, Snap, tarball).",
+    "sourceUrl": "https://code.visualstudio.com/docs/setup/linux"
+  },
+  {
+    "id": "vivaldi",
+    "name": "Vivaldi",
+    "aliases": ["Vivaldi"],
+    "publisher": "Vivaldi Technologies AS",
+    "status": "Full",
+    "notes": "Official native Linux builds (.deb, .rpm).",
+    "sourceUrl": "https://vivaldi.com/download/"
+  },
+  {
+    "id": "vlc-media-player",
+    "name": "VLC media player",
+    "aliases": ["VLC media player", "VLC"],
+    "publisher": "VideoLAN",
+    "status": "Full",
+    "notes": "Native Linux packages in all major distributions and as a Flatpak.",
+    "sourceUrl": "https://www.videolan.org/vlc/"
+  },
+  {
+    "id": "vmware-workstation",
+    "name": "VMware Workstation",
+    "aliases": ["VMware Workstation", "VMware Workstation Pro", "VMware Workstation Player"],
+    "publisher": "VMware, Inc.",
+    "status": "Full",
+    "notes": "Official native Linux bundle installer; kernel modules must be rebuilt after kernel updates."
+  },
+  {
+    "id": "vortex",
+    "name": "Vortex",
+    "aliases": ["Vortex", "Vortex Mod Manager"],
+    "publisher": "Black Tree Gaming Ltd.",
+    "status": "Partial",
+    "notes": "No native Linux build; runs under Wine/Proton via Lutris or SteamTinkerLaunch with extra setup."
+  },
+  {
+    "id": "wargaming-net-game-center",
+    "name": "Wargaming.net Game Center",
+    "aliases": ["Wargaming.net Game Center", "Wargaming.net Game Center for Steam"],
+    "publisher": "Wargaming.net",
+    "status": "Partial",
+    "notes": "No native Linux build; runs via Lutris or Proton with occasional update or login issues."
+  },
+  {
+    "id": "webstorm",
+    "name": "WebStorm",
+    "aliases": ["WebStorm"],
+    "publisher": "JetBrains s.r.o.",
+    "status": "Full",
+    "notes": "Official native Linux builds (tarball, Toolbox App, Snap).",
+    "sourceUrl": "https://www.jetbrains.com/webstorm/"
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "aliases": ["WhatsApp"],
+    "publisher": "WhatsApp Inc.",
+    "status": "None",
+    "notes": "No Linux desktop client. WhatsApp Web works in any Linux browser."
+  },
+  {
+    "id": "windows-terminal",
+    "name": "Windows Terminal",
+    "aliases": ["Windows Terminal"],
+    "publisher": "Microsoft Corporation",
+    "status": "None",
+    "notes": "Windows-only. Linux ships many native terminal emulators (GNOME Terminal, Konsole, kitty, Alacritty)."
+  },
+  {
+    "id": "winrar",
+    "name": "WinRAR",
+    "aliases": ["WinRAR"],
+    "publisher": "win.rar GmbH",
+    "status": "Partial",
+    "notes": "Runs under Wine. RARLAB provides an official command-line RAR for Linux.",
+    "sourceUrl": "https://www.rarlab.com/download.htm"
+  },
+  {
+    "id": "winscp",
+    "name": "WinSCP",
+    "aliases": ["WinSCP"],
+    "publisher": "Martin Prikryl",
+    "status": "Partial",
+    "notes": "No native Linux build; runs under Wine. Native alternatives: FileZilla or SFTP support built into Linux file managers.",
+    "sourceUrl": "https://winscp.net/"
+  },
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "aliases": ["WireGuard"],
+    "publisher": "WireGuard LLC",
+    "status": "Full",
+    "notes": "Built into the Linux kernel; managed with wg-quick or NetworkManager.",
+    "sourceUrl": "https://www.wireguard.com/install/"
+  },
+  {
+    "id": "wireshark",
+    "name": "Wireshark",
+    "aliases": ["Wireshark"],
+    "publisher": "The Wireshark developer community",
+    "status": "Full",
+    "notes": "Native Linux packages in every major distribution.",
+    "sourceUrl": "https://www.wireshark.org/"
+  },
+  {
+    "id": "wiztree",
+    "name": "WizTree",
+    "aliases": ["WizTree"],
+    "publisher": "Antibody Software",
+    "status": "None",
+    "notes": "Relies on direct NTFS Master File Table access, which is unavailable on Linux. Native alternatives: Filelight, Baobab (Disk Usage Analyzer), ncdu."
+  },
+  {
+    "id": "zen-browser",
+    "name": "Zen Browser",
+    "aliases": ["Zen Browser"],
+    "publisher": "Zen OSS Team",
+    "status": "Full",
+    "notes": "Official native Linux builds (AppImage, Flatpak, tarball).",
+    "sourceUrl": "https://zen-browser.app/download/"
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom Workplace",
+    "aliases": ["Zoom Workplace", "Zoom"],
+    "publisher": "Zoom Video Communications, Inc.",
+    "status": "Partial",
+    "notes": "Official native Linux client; some features lag behind Windows and screen sharing on Wayland can be limited.",
+    "sourceUrl": "https://zoom.us/download"
+  }
+]

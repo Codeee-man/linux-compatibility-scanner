@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+
+jobs:
+  build-test:
+    name: Build, test & validate database
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore LinuxCompatChecker.sln
+
+      - name: Build
+        run: dotnet build LinuxCompatChecker.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test LinuxCompatChecker.sln -c Release --no-build --verbosity normal
+
+      - name: Setup Python (schema validator)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate data/apps-db.json against data/apps-db.schema.json
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check --quiet "check-jsonschema==0.35.0"
+          check-jsonschema --check-metaschema data/apps-db.schema.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          check-jsonschema --schemafile data/apps-db.schema.json data/apps-db.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Codeee-man/linux-compatibility-scanner/blob/main/data/apps-db.schema.json",
+  "title": "Linux Compat Checker community compatibility database",
+  "description": "Curated list of Windows applications and games with their Linux compatibility tier. 'Unknown' is not allowed here; it is only used for scan results and exports.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/appEntry" },
+  "$defs": {
+    "appEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "aliases", "status"],
+      "properties": {
+        "id": {
+          "description": "Unique, stable kebab-case identifier.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "name": {
+          "description": "Human-readable application name.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "aliases": {
+          "description": "Names under which the application appears in Windows installed-program lists.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          }
+        },
+        "publisher": {
+          "description": "Publisher / vendor name.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "description": "Linux compatibility tier.",
+          "enum": ["Full", "Partial", "Bad", "None"]
+        },
+        "notes": {
+          "description": "Workarounds, native build availability and caveats.",
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sourceUrl": {
+          "description": "Public URL backing the rating.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        }
+      }
+    }
+  }
+}

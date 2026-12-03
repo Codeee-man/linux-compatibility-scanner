@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{04710C20-3814-4926-8733-7EA334417172}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxCompatChecker.Core", "src\LinuxCompatChecker.Core\LinuxCompatChecker.Core.csproj", "{DEC27819-68A1-4BF5-A472-FDB8ECFA73D5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4BDEEDA0-3487-4C54-BF18-7000F7580AAF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxCompatChecker.Tests", "tests\LinuxCompatChecker.Tests\LinuxCompatChecker.Tests.csproj", "{E4B98B58-9007-4A53-B9BB-D053CE7FA173}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxCompatChecker.App", "src\LinuxCompatChecker.App\LinuxCompatChecker.App.csproj", "{AB559EEE-4FE5-4E1C-8B3D-588A52928AE2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinuxCompatChecker.Presentation", "src\LinuxCompatChecker.Presentation\LinuxCompatChecker.Presentation.csproj", "{9780F924-DB4C-43C3-86EC-258E4DA8E9A7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DEC27819-68A1-4BF5-A472-FDB8ECFA73D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEC27819-68A1-4BF5-A472-FDB8ECFA73D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEC27819-68A1-4BF5-A472-FDB8ECFA73D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEC27819-68A1-4BF5-A472-FDB8ECFA73D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4B98B58-9007-4A53-B9BB-D053CE7FA173}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4B98B58-9007-4A53-B9BB-D053CE7FA173}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4B98B58-9007-4A53-B9BB-D053CE7FA173}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4B98B58-9007-4A53-B9BB-D053CE7FA173}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB559EEE-4FE5-4E1C-8B3D-588A52928AE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB559EEE-4FE5-4E1C-8B3D-588A52928AE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB559EEE-4FE5-4E1C-8B3D-588A52928AE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB559EEE-4FE5-4E1C-8B3D-588A52928AE2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9780F924-DB4C-43C3-86EC-258E4DA8E9A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9780F924-DB4C-43C3-86EC-258E4DA8E9A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9780F924-DB4C-43C3-86EC-258E4DA8E9A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9780F924-DB4C-43C3-86EC-258E4DA8E9A7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DEC27819-68A1-4BF5-A472-FDB8ECFA73D5} = {04710C20-3814-4926-8733-7EA334417172}
+		{E4B98B58-9007-4A53-B9BB-D053CE7FA173} = {4BDEEDA0-3487-4C54-BF18-7000F7580AAF}
+		{AB559EEE-4FE5-4E1C-8B3D-588A52928AE2} = {04710C20-3814-4926-8733-7EA334417172}
+		{9780F924-DB4C-43C3-86EC-258E4DA8E9A7} = {04710C20-3814-4926-8733-7EA334417172}
+	EndGlobalSection
+EndGlobal

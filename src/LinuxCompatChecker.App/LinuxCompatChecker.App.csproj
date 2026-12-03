@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>LinuxCompatChecker.App</RootNamespace>
+    <AssemblyName>LinuxCompatChecker</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- PE metadata shown in Explorer > Properties > Details and used by AV reputation systems. -->
+    <AssemblyTitle>Linux Compat Checker</AssemblyTitle>
+    <Description>Read-only scanner that checks installed Windows apps and games for Linux compatibility.</Description>
+    <!-- Allows building (not running) the WPF project on Linux/macOS, e.g. for local verification. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <!--
+      Distribution (see build-exe.yml and Properties/PublishProfiles):
+      - Installer payload: unpacked self-contained win-x64 folder with ReadyToRun (fastest startup).
+      - Portable: single-file self-contained exe with ReadyToRun and WITHOUT single-file compression
+        (no decompression on launch).
+      RID, self-contained, single-file and ReadyToRun are passed on the command line / pubxml.
+    -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishDocumentationFile>false</PublishDocumentationFile>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <!-- WPF is not trim-compatible. -->
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LinuxCompatChecker.Core\LinuxCompatChecker.Core.csproj" />
+    <ProjectReference Include="..\LinuxCompatChecker.Presentation\LinuxCompatChecker.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- VT323 (SIL Open Font License 1.1) compiled into the assembly as a WPF resource. -->
+    <Resource Include="Assets\Fonts\VT323-Regular.ttf" />
+    <None Include="Assets\Fonts\OFL.txt" />
+  </ItemGroup>
+
+</Project>

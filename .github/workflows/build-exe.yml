@@ -1,0 +1,241 @@
+name: Build EXE
+
+# Release-only packaging. Merging into main does NOT build anything.
+#  - release (published): build the Setup + Portable .exe files and attach them to that GitHub Release
+#  - workflow_dispatch:   maintainer test build; files are uploaded as workflow artifacts only
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+  APP_PROJECT: src/LinuxCompatChecker.App/LinuxCompatChecker.App.csproj
+
+jobs:
+  package:
+    name: Build Setup + Portable exe (win-x64)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write # required only to attach files to the published release
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test
+        run: dotnet test LinuxCompatChecker.sln -c Release
+
+      - name: Setup Python (schema validator)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate data/apps-db.json against data/apps-db.schema.json
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check --quiet "check-jsonschema==0.35.0"
+          check-jsonschema --schemafile data/apps-db.schema.json data/apps-db.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Determine version
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ($env:RELEASE_TAG) {
+            $version = $env:RELEASE_TAG -replace '^[vV]', ''
+          } else {
+            $version = (Select-Xml -Path Directory.Build.props -XPath '//Version' | Select-Object -First 1).Node.InnerText
+          }
+          if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$') {
+            throw "Invalid version '$version' (expected e.g. 1.2.3 or 1.2.3-beta.1)."
+          }
+          # Windows version resources are numeric only (1.2.3-beta.1 -> 1.2.3).
+          $numeric = ($version -split '-', 2)[0]
+          Write-Host "Version: $version (numeric $numeric)"
+          "VERSION=$version" >> $env:GITHUB_ENV
+          "NUMERIC_VERSION=$numeric" >> $env:GITHUB_ENV
+
+      - name: Publish unpacked ReadyToRun app (installer payload)
+        shell: pwsh
+        run: |
+          dotnet publish $env:APP_PROJECT -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:PublishReadyToRun=true -p:DebugType=none "-p:Version=$env:VERSION" -o publish/installer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path publish/installer/LinuxCompatChecker.exe)) { throw 'LinuxCompatChecker.exe is missing from the publish output.' }
+
+      # Optional Authenticode signing: runs only when both repository secrets are configured; otherwise the build
+      # continues unsigned. Misconfigured secrets or a failed signature fail the build.
+      - name: Sign installer payload LinuxCompatChecker.exe (optional)
+        shell: pwsh
+        env:
+          WINDOWS_PFX_BASE64: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          WINDOWS_PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: ./installer/sign.ps1 -Path publish/installer/LinuxCompatChecker.exe
+
+      - name: Locate Inno Setup compiler
+        shell: pwsh
+        run: |
+          $iscc = $null
+          $cmd = Get-Command iscc.exe -ErrorAction SilentlyContinue
+          if ($cmd) { $iscc = $cmd.Source }
+          if (-not $iscc) {
+            $candidates = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe")
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) {
+            Write-Host "ISCC.exe not found; installing Inno Setup via Chocolatey"
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) { throw "Inno Setup compiler (ISCC.exe) is not available." }
+          Write-Host "Using $iscc"
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+
+      - name: Build Setup exe (Inno Setup)
+        shell: pwsh
+        env:
+          WINDOWS_PFX_BASE64: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          WINDOWS_PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: |
+          $payload = Join-Path $PWD 'publish\installer'
+          $dist = Join-Path $PWD 'dist'
+          $isccArgs = @("/DMyAppVersion=$env:VERSION", "/DMyAppNumericVersion=$env:NUMERIC_VERSION", "/DPayloadDir=$payload", "/DDistDir=$dist")
+          if ($env:WINDOWS_PFX_BASE64 -or $env:WINDOWS_PFX_PASSWORD) {
+            # Inno Setup signs its engine, the uninstaller and the Setup exe through installer\sign.ps1, which reads the
+            # certificate from the environment (it fails loudly if only one secret is set). $q / $f are Inno macros.
+            $signScript = Join-Path $PWD 'installer\sign.ps1'
+            $isccArgs += '/DEnableSigning'
+            $isccArgs += ('/Slccsign=pwsh -NoProfile -NonInteractive -File $q' + $signScript + '$q -Path $f')
+            Write-Host 'Code signing: enabled for the Setup exe and uninstaller.'
+          } else {
+            Write-Host 'Code signing: WINDOWS_PFX_BASE64 / WINDOWS_PFX_PASSWORD are not configured - building the Setup exe unsigned.'
+          }
+          & $env:ISCC @isccArgs installer\LinuxCompatChecker.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "dist/LinuxCompatChecker-Setup-$env:VERSION-win-x64.exe")) { throw 'The Setup exe was not produced.' }
+
+      - name: Publish portable ReadyToRun single-file exe
+        shell: pwsh
+        run: |
+          dotnet publish $env:APP_PROJECT -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=false -p:PublishReadyToRun=true -p:DebugType=none "-p:Version=$env:VERSION" -o publish/portable
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item publish/portable/LinuxCompatChecker.exe "dist/LinuxCompatChecker-Portable-$env:VERSION-win-x64.exe"
+
+      - name: Sign portable exe (optional)
+        shell: pwsh
+        env:
+          WINDOWS_PFX_BASE64: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          WINDOWS_PFX_PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: ./installer/sign.ps1 -Path "dist/LinuxCompatChecker-Portable-$env:VERSION-win-x64.exe"
+
+      - name: Verify PE metadata of both executables
+        shell: pwsh
+        run: |
+          $files = @(
+            "dist/LinuxCompatChecker-Setup-$env:VERSION-win-x64.exe",
+            "dist/LinuxCompatChecker-Portable-$env:VERSION-win-x64.exe",
+            "publish/installer/LinuxCompatChecker.exe"
+          )
+          foreach ($file in $files) {
+            $info = (Get-Item $file).VersionInfo
+            # Inno Setup pads its version strings with spaces, so values are compared trimmed.
+            $product = "$($info.ProductName)".Trim()
+            $company = "$($info.CompanyName)".Trim()
+            $fileVersion = "$($info.FileVersion)".Trim()
+            $copyright = "$($info.LegalCopyright)".Trim()
+            $signature = (Get-AuthenticodeSignature $file).Status
+            Write-Host ("{0}: Product='{1}' Company='{2}' FileVersion='{3}' Copyright='{4}' Signature={5}" -f (Split-Path -Leaf $file), $product, $company, $fileVersion, $copyright, $signature)
+            if ($product -ne 'Linux Compat Checker') { throw "$(Split-Path -Leaf $file): unexpected ProductName '$product'." }
+            if ($company -ne 'Linux Compat Checker contributors') { throw "$(Split-Path -Leaf $file): unexpected CompanyName '$company'." }
+            if (-not $fileVersion.StartsWith($env:NUMERIC_VERSION)) { throw "$(Split-Path -Leaf $file): FileVersion '$fileVersion' does not match $env:NUMERIC_VERSION." }
+            if (-not $copyright) { throw "$(Split-Path -Leaf $file): LegalCopyright is missing." }
+          }
+
+      # Silent per-user install / uninstall on the runner proves the Setup exe works without elevation.
+      - name: Smoke test Setup exe (silent install + uninstall)
+        shell: pwsh
+        run: |
+          $setup = Join-Path $PWD "dist\LinuxCompatChecker-Setup-$env:VERSION-win-x64.exe"
+          $installDir = Join-Path $env:LOCALAPPDATA 'Programs\LinuxCompatChecker'
+          $exe = Join-Path $installDir 'LinuxCompatChecker.exe'
+          $uninstaller = Join-Path $installDir 'unins000.exe'
+          $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Linux Compat Checker.lnk'
+          $logDir = Join-Path $env:RUNNER_TEMP 'setup-logs'
+          New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+
+          $install = Start-Process $setup -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=`"$logDir\install.log`"") -Wait -PassThru
+          if ($install.ExitCode -ne 0) {
+            Get-Content "$logDir\install.log" -Tail 80 -ErrorAction SilentlyContinue
+            throw "Silent install failed with exit code $($install.ExitCode)."
+          }
+          if (-not (Test-Path $exe)) { throw 'Installed executable not found at %LOCALAPPDATA%\Programs\LinuxCompatChecker\LinuxCompatChecker.exe.' }
+          if (-not (Test-Path $shortcut)) { throw 'Start Menu shortcut was not created.' }
+          if (-not (Test-Path $uninstaller)) { throw 'Uninstaller unins000.exe was not created.' }
+          Write-Host 'Install OK: executable, Start Menu shortcut and uninstaller present.'
+
+          $uninstall = Start-Process $uninstaller -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART') -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0) { throw "Silent uninstall failed with exit code $($uninstall.ExitCode)." }
+          # The uninstaller hands over to a temporary copy of itself; wait for it to finish removing files.
+          $deadline = (Get-Date).AddSeconds(90)
+          while ((Test-Path $installDir) -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 2 }
+          if (Test-Path $exe) { throw 'Executable still present after uninstall.' }
+          if (Test-Path $installDir) { throw 'Install folder still present after uninstall.' }
+          if (Test-Path $shortcut) { throw 'Start Menu shortcut still present after uninstall.' }
+          Write-Host 'Uninstall OK: files and shortcut removed.'
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $expected = @(
+            "LinuxCompatChecker-Setup-$env:VERSION-win-x64.exe",
+            "LinuxCompatChecker-Portable-$env:VERSION-win-x64.exe"
+          )
+          $lines = foreach ($name in $expected) {
+            $file = Join-Path dist $name
+            if (-not (Test-Path $file)) { throw "Missing artifact: $name" }
+            '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 -Path $file).Hash.ToLowerInvariant(), $name
+          }
+          # sha256sum-compatible format, LF line endings
+          [System.IO.File]::WriteAllText((Join-Path $PWD 'dist\SHA256SUMS.txt'), (($lines -join "`n") + "`n"))
+          Get-Content dist/SHA256SUMS.txt
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Upload workflow artifacts
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LinuxCompatChecker-${{ env.VERSION }}-win-x64
+          path: |
+            dist/LinuxCompatChecker-Setup-*-win-x64.exe
+            dist/LinuxCompatChecker-Portable-*-win-x64.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Attach files to the GitHub Release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $files = @(
+            "dist/LinuxCompatChecker-Setup-$env:VERSION-win-x64.exe",
+            "dist/LinuxCompatChecker-Portable-$env:VERSION-win-x64.exe",
+            "dist/SHA256SUMS.txt"
+          )
+          gh release upload "$env:RELEASE_TAG" @files --clobber --repo "$env:GITHUB_REPOSITORY"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

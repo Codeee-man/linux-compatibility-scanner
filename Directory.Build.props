@@ -1,0 +1,23 @@
+<Project>
+  <!-- Shared settings for every project in the solution. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <Version>0.7.0</Version>
+    <Product>Linux Compat Checker</Product>
+    <Company>Linux Compat Checker contributors</Company>
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- AssemblyVersion / FileVersion are derived from <Version> (prerelease suffix dropped) by the SDK. -->
+    <!-- Keep ProductVersion clean ("0.7.0") instead of appending the git commit hash. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Authors>Linux Compat Checker contributors</Authors>
+    <Copyright>Copyright (c) 2026 Prokop Stindl and contributors</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+</Project>

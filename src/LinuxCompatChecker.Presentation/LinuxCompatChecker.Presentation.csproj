@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    WPF-free presentation layer: view models, MVVM helpers, settings persistence and theme planning.
+    Targets plain net8.0 so every view model can be unit-tested on Linux, macOS and Windows.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>LinuxCompatChecker.Presentation</RootNamespace>
+    <AssemblyName>LinuxCompatChecker.Presentation</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LinuxCompatChecker.Core\LinuxCompatChecker.Core.csproj" />
+  </ItemGroup>
+
+</Project>

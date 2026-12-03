@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>LinuxCompatChecker.Core</RootNamespace>
+    <AssemblyName>LinuxCompatChecker.Core</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The curated community database ships inside the executable so the app works fully offline. -->
+    <EmbeddedResource Include="..\..\data\apps-db.json" Link="Data\apps-db.json" LogicalName="LinuxCompatChecker.Data.apps-db.json" />
+  </ItemGroup>
+
+</Project>
